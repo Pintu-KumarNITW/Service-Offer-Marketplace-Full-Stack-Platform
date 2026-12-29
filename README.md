@@ -1,149 +1,146 @@
-# Service & Offer Marketplace | Full-Stack Platform
+# Service & Offer Marketplace
 
-A full-stack marketplace application that connects users with service providers. Users can explore service offers and book them, while providers can publish offers and manage their services.
+A full-stack web application that brings customers and service providers onto one platform. Customers can browse available offers and book services, while providers can create and publish offers through a role-based interface.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 18" />
-  <img src="https://img.shields.io/badge/Spring%20Boot-3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot 3" />
-  <img src="https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 17" />
-  <img src="https://img.shields.io/badge/MySQL-8.4-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL 8.4" />
+  <img src="https://img.shields.io/badge/Frontend-React%2018-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 18" />
+  <img src="https://img.shields.io/badge/Backend-Spring%20Boot%203-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot 3" />
+  <img src="https://img.shields.io/badge/Language-Java%2017-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 17" />
+  <img src="https://img.shields.io/badge/Database-MySQL%208.4-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8.4" />
+  <img src="https://img.shields.io/badge/Container-Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose" />
 </p>
 
----
+## Project Overview
 
-## Overview
+The application supports two account roles with different permissions:
 
-The **Service & Offer Marketplace** brings service providers and customers together on one platform. The frontend is built with React and Vite, while the backend exposes REST APIs using Spring Boot. MySQL stores application data, and JWT-based authentication secures protected operations.
+- **Customer:** register or log in, browse service offers, book an offer, and view personal bookings.
+- **Provider:** register or log in, publish service offers, and access the provider-side interface.
 
-## Key Features
+The frontend is built with React and Vite. A Spring Boot REST API handles authentication, authorization, offer and booking operations, while MySQL persists application data.
 
-- User registration and login.
-- Separate `USER` and `PROVIDER` roles.
-- JWT-based authentication and role-based authorization.
-- BCrypt password hashing.
-- Public offer browsing.
-- Provider offer creation.
-- User offer booking.
-- Authenticated booking retrieval.
-- OpenAPI / Swagger API documentation.
-- Docker Compose configuration.
-- Frontend and backend tests.
+## What I Implemented
+
+- Separate customer and provider experiences based on the authenticated role.
+- REST endpoints for registration, login, offer browsing, offer creation and bookings.
+- JWT-based stateless authentication for protected API requests.
+- Role-based access rules for provider-only offer creation and customer-only booking.
+- BCrypt password hashing through Spring Security.
+- JPA entities and repositories for users, offers and bookings.
+- Docker Compose setup for the MySQL database and backend service.
+- OpenAPI/Swagger integration for exploring the backend API.
+- Frontend and backend test setup.
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Area | Tools |
 |---|---|
-| Frontend | React 18, Vite, JavaScript |
-| Backend | Java 17, Spring Boot 3 |
+| Frontend | React 18, JavaScript, Vite |
+| Backend | Java 17, Spring Boot 3.3.5 |
+| API | Spring Web, REST |
 | Security | Spring Security, JWT, BCrypt |
 | Database | MySQL 8.4 |
-| ORM | Spring Data JPA, Hibernate |
-| API Documentation | OpenAPI, Swagger UI |
-| Frontend Testing | Jest, React Testing Library |
-| Backend Testing | JUnit, Spring Boot Test |
-| Containerization | Docker, Docker Compose |
+| Persistence | Spring Data JPA, Hibernate |
+| API documentation | Springdoc OpenAPI, Swagger UI |
+| Testing | Jest, React Testing Library, JUnit, Spring Boot Test |
+| Development & deployment | Maven, Docker, Docker Compose |
 
-## Application Architecture
+## Application Flow
+
+1. A customer or provider creates an account or logs in.
+2. The backend validates credentials and returns a JWT.
+3. The frontend uses the token when calling protected endpoints.
+4. Providers publish offers; customers browse the public offers list.
+5. A logged-in customer books an offer.
+6. Authenticated users can retrieve their own bookings.
+
+## Architecture
 
 ```text
-             USER / PROVIDER
-                    |
-                    v
-             React Frontend
-                  (Vite)
-                    |
-                    v
-             Spring Boot REST API
-                    |
-          +---------+---------+
-          |         |         |
-          v         v         v
-       Security  Services  Controllers
-        (JWT)    (Logic)   (REST APIs)
-          |         |         |
-          +---------+---------+
-                    |
-                    v
-              Spring Data JPA
-                    |
-                    v
-                 MySQL
+┌─────────────────────────────┐
+│       React + Vite          │
+│  Customer / Provider UI     │
+└──────────────┬──────────────┘
+               │ HTTP + JSON
+               ▼
+┌─────────────────────────────┐
+│      Spring Boot API        │
+│  Controllers and Services   │
+│  JWT Filter + Security      │
+└──────────────┬──────────────┘
+               │ Spring Data JPA
+               ▼
+┌─────────────────────────────┐
+│          MySQL 8.4          │
+│    Users · Offers · Bookings│
+└─────────────────────────────┘
 ```
 
-## How It Works
-
-1. A user registers or logs in with an account.
-2. The backend authenticates the user and issues a JWT.
-3. Providers create service offers.
-4. Users browse the available offers.
-5. Users book an offer.
-6. Authenticated users can view their bookings.
-
-## Project Structure
+## Repository Structure
 
 ```text
-Service-Offer-Marketplace-Full-Stack-Platform/
+.
 ├── backend/
 │   ├── src/main/java/app/
-│   │   ├── config/
-│   │   ├── controller/
-│   │   ├── dto/
-│   │   ├── model/
-│   │   ├── repository/
-│   │   ├── security/
-│   │   └── service/
+│   │   ├── config/       # Security and OpenAPI configuration
+│   │   ├── controller/   # REST endpoints
+│   │   ├── dto/          # Request and response objects
+│   │   ├── model/        # User, Offer and Booking entities
+│   │   ├── repository/   # Data access
+│   │   ├── security/     # JWT filter and service
+│   │   └── service/      # Application logic
 │   ├── src/test/
-│   ├── Dockerfile
 │   └── pom.xml
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   └── services/
-│   ├── package.json
-│   └── vite.config.js
+│   │   ├── services/
+│   │   └── App.jsx
+│   └── package.json
 ├── Screenshots/
 ├── .env.example
-├── docker-compose.yml
-└── README.md
+└── docker-compose.yml
 ```
 
-## Getting Started
+## Run Locally
 
 ### Prerequisites
 
-- Java 17+
-- Maven 3.9+
-- Node.js 18+ and npm
-- Docker Desktop
+- Java 17 or later
+- Maven
+- Node.js and npm
+- Docker Desktop with Docker Compose
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Pintu-KumarNITW/Service-Offer-Marketplace-Full-Stack-Platform.git
 cd Service-Offer-Marketplace-Full-Stack-Platform
 ```
 
-### 2. Configure Environment Variables
+### 2. Configure environment variables
 
-Copy the example environment file and configure the required local values:
+Create a local `.env` file from the example:
 
 ```bash
 cp .env.example .env
 ```
 
-### 3. Start the Backend and Database
+The example values are intended for local development only. Use strong, private values for any deployed environment.
 
-From the project root:
+### 3. Start MySQL and the backend
+
+From the repository root:
 
 ```bash
 docker compose up --build
 ```
 
-The backend API is configured to run at `http://localhost:8080`.
+The backend is exposed at `http://localhost:8080`.
 
-### 4. Start the Frontend
+### 4. Start the frontend
 
-In a separate terminal:
+Open another terminal:
 
 ```bash
 cd frontend
@@ -151,59 +148,57 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser.
+Open the local Vite URL shown in the terminal (normally `http://localhost:5173`).
 
-## API Endpoints
+## API Overview
 
-| Method | Endpoint | Access | Description |
+All endpoints are prefixed with `/api`.
+
+| Method | Endpoint | Access | Purpose |
 |---|---|---|---|
-| POST | `/api/auth/register` | Public | Register an account |
-| POST | `/api/auth/login` | Public | Log in |
-| GET | `/api/offers` | Public | Browse offers |
-| POST | `/api/offers` | PROVIDER | Create an offer |
-| POST | `/api/offers/{id}/book` | USER | Book an offer |
-| GET | `/api/bookings` | Authenticated | View bookings |
+| POST | `/auth/register` | Public | Create an account |
+| POST | `/auth/login` | Public | Authenticate an account |
+| GET | `/offers` | Public | Browse available offers |
+| POST | `/offers` | Provider | Publish an offer |
+| POST | `/offers/{id}/book` | Customer | Book an offer |
+| GET | `/bookings` | Authenticated | Retrieve the current user's bookings |
 
-## API Documentation
+### API documentation
 
-When the backend is running, open Swagger UI:
+With the backend running, open Swagger UI:
 
-```text
-http://localhost:8080/swagger-ui.html
-```
+[`http://localhost:8080/swagger-ui.html`](http://localhost:8080/swagger-ui.html)
 
-## Running Tests
+## Run Tests
 
-### Backend
+**Backend**
 
 ```bash
 cd backend
 mvn test
 ```
 
-### Frontend
+**Frontend**
 
 ```bash
 cd frontend
-npm ci
 npm test -- --runInBand
 npm run build
 ```
 
-## Security
+## Security Notes
 
-- JWT-based stateless authentication.
-- BCrypt password hashing.
-- Spring Security role-based access control.
-- Protected operations require authentication and the appropriate role.
-- Local configuration is managed through environment variables.
+- Authentication is stateless and uses JWT.
+- Passwords are hashed with BCrypt.
+- Spring Security enforces role-based access to protected operations.
+- Environment-specific secrets are supplied through environment variables; do not commit a real `.env` file.
 
-## Future Improvements
+## Possible Next Steps
 
-- Service categories and search filters.
-- Provider profiles and ratings.
-- Booking status management.
-- Online payment integration.
+- Add service categories and offer search/filtering.
+- Add provider profiles and customer ratings.
+- Add booking status updates and notifications.
+- Explore a payment workflow.
 
 ## Author
 
@@ -213,20 +208,20 @@ National Institute of Technology, Warangal
 
 [GitHub Profile](https://github.com/Pintu-KumarNITW)
 
-## Screenshots
+---
 
-### User Login
-![User Login](Screenshots/Login_user.png)
+## Application Screenshots
+
+The screenshots below show the customer and provider interfaces.
+
+### Customer Login
+![Customer Login](Screenshots/Login_user.png)
 
 ### Provider Login
 ![Provider Login](Screenshots/Login_Provider.png)
 
-### User View
-![User View](Screenshots/User_view.png)
+### Customer Dashboard
+![Customer Dashboard](Screenshots/User_view.png)
 
-### Provider View
-![Provider View](Screenshots/Provider_view.png)
-
----
-
-If you find this project interesting, feel free to explore the repository.
+### Provider Dashboard
+![Provider Dashboard](Screenshots/Provider_view.png)
