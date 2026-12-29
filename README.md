@@ -14,8 +14,8 @@ A full-stack web application that brings customers and service providers onto on
 
 The application supports two account roles with different permissions:
 
-- **Customer:** register or log in, browse service offers, book an offer, and view personal bookings.
-- **Provider:** register or log in, publish service offers, and access the provider-side interface.
+- **Customer (`USER`):** register or log in, browse service offers, book an offer, and view bookings they have placed.
+- **Provider (`PROVIDER`):** register or log in, publish service offers, and view bookings placed for their offers.
 
 The frontend is built with React and Vite. A Spring Boot REST API handles authentication, authorization, offer and booking operations, while MySQL persists application data.
 
@@ -52,7 +52,7 @@ The frontend is built with React and Vite. A Spring Boot REST API handles authen
 3. The frontend uses the token when calling protected endpoints.
 4. Providers publish offers; customers browse the public offers list.
 5. A logged-in customer books an offer.
-6. Authenticated users can retrieve their own bookings.
+6. Customers can view bookings they placed, while providers can view bookings associated with their offers.
 
 ## Architecture
 
@@ -120,10 +120,24 @@ cd Service-Offer-Marketplace-Full-Stack-Platform
 
 ### 2. Configure environment variables
 
-Create a local `.env` file from the example:
+Create a local `.env` file from the example.
+
+**macOS / Linux / Git Bash**
 
 ```bash
 cp .env.example .env
+```
+
+**Windows Command Prompt**
+
+```bat
+copy .env.example .env
+```
+
+**Windows PowerShell**
+
+```powershell
+Copy-Item .env.example .env
 ```
 
 The example values are intended for local development only. Use strong, private values for any deployed environment.
@@ -136,7 +150,7 @@ From the repository root:
 docker compose up --build
 ```
 
-The backend is exposed at `http://localhost:8080`.
+The MySQL database and backend API are started by Docker Compose. The backend is exposed at `http://localhost:8080`. The React frontend is started separately in the next step.
 
 ### 4. Start the frontend
 
@@ -161,7 +175,7 @@ All endpoints are prefixed with `/api`.
 | GET | `/offers` | Public | Browse available offers |
 | POST | `/offers` | Provider | Publish an offer |
 | POST | `/offers/{id}/book` | Customer | Book an offer |
-| GET | `/bookings` | Authenticated | Retrieve the current user's bookings |
+| GET | `/bookings` | Authenticated (`USER` / `PROVIDER`) | Retrieve bookings relevant to the signed-in account |
 
 ### API documentation
 
@@ -170,6 +184,8 @@ With the backend running, open Swagger UI:
 [`http://localhost:8080/swagger-ui.html`](http://localhost:8080/swagger-ui.html)
 
 ## Run Tests
+
+The repository includes backend API/security tests and frontend component/API utility tests.
 
 **Backend**
 
