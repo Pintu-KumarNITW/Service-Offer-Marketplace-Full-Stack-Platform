@@ -11,22 +11,6 @@ A full-stack marketplace application that connects users with service providers.
 
 ---
 
-## Screenshots
-
-### User Login
-![User Login](Screenshots/Login_user.png)
-
-### Provider Login
-![Provider Login](Screenshots/Login_Provider.png)
-
-### User View
-![User View](Screenshots/User_view.png)
-
-### Provider View
-![Provider View](Screenshots/Provider_view.png)
-
----
-
 ## Overview
 
 The **Service & Offer Marketplace** brings service providers and customers together on one platform. The frontend is built with React and Vite, while the backend exposes REST APIs using Spring Boot. MySQL stores application data, and JWT-based authentication secures protected operations.
@@ -228,6 +212,20 @@ B.Tech, Electrical & Electronics Engineering
 National Institute of Technology, Warangal
 
 [GitHub Profile](https://github.com/Pintu-KumarNITW)
+
+## Screenshots
+
+### User Login
+![User Login](Screenshots/Login_user.png)
+
+### Provider Login
+![Provider Login](Screenshots/Login_Provider.png)
+
+### User View
+![User View](Screenshots/User_view.png)
+
+### Provider View
+![Provider View](Screenshots/Provider_view.png)
 
 ---
 
