@@ -1,4 +1,4 @@
-# Service & Offer Marketplace
+# Service & Offer Marketplace Full-Stack Platform
 
 A full-stack marketplace demo where service providers can publish offers and users can browse and book them.
 
