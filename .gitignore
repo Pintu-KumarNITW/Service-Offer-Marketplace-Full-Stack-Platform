@@ -1,0 +1,22 @@
+# Node.js / Vite
+node_modules/
+dist/
+npm-debug.log*
+
+# Java / Maven
+target/
+*.class
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
